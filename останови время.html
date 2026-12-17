@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0a0e1b" />
+<meta name="color-scheme" content="dark" />
+<title>Поймай секунду — на телефоне и компьютере</title>
+<style>
+:root{
+  --bg:#0a0e1b;--panel:#141b32;--panel2:#19223c;--line:rgba(207,220,255,.15);
+  --ink:#f6f6ff;--sub:#afb9d6;--cyan:#91ebed;--purple:#cbb3ff;--rose:#ffaaa7;
+  --green:#a8f1cf;--accent:#b4eafb;--shadow:0 28px 90px rgba(0,0,0,.36)
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font-family:Inter,"Avenir Next","Helvetica Neue",Arial,sans-serif;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}button:active{transform:scale(.985)}.hide{display:none!important}
+#app{height:100dvh;min-height:550px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 38%,#222b4c 0%,#101729 45%,#090d19 100%);isolation:isolate}
+#app:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(220,232,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(220,232,255,.018) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent 4%,black 20%,black 80%,transparent 96%)}
+#app:after{content:"";position:absolute;width:45vw;height:45vw;border:1px solid rgba(145,235,237,.07);border-radius:50%;left:-21vw;top:32%;pointer-events:none;box-shadow:0 0 0 70px rgba(158,196,255,.009),0 0 0 150px rgba(158,196,255,.009)}
+header{height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 36px;position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:44px;height:44px;border:1px solid rgba(163,236,232,.4);background:rgba(146,219,220,.1);border-radius:14px;display:grid;place-items:center;flex:0 0 auto}.logo svg{width:28px;height:28px}.brandText strong{font-size:21px;font-weight:800;letter-spacing:-.03em;display:block;white-space:nowrap}.brandText small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-top:3px}
+.tools{display:flex;align-items:center;justify-content:flex-end;gap:9px}.tool{padding:12px 14px;border:1px solid rgba(193,211,248,.23);border-radius:12px;background:rgba(17,24,44,.85);color:#e1e8fa;font-weight:650;font-size:13px;white-space:nowrap}.tool:hover{background:#26314c}.tool.warning{border-color:rgba(255,170,167,.34);color:#ffccc5}
+.stage{position:absolute;inset:78px 24px 25px;display:grid;place-items:center;z-index:2;min-height:0}
+.mainLayout{width:min(1420px,100%);height:100%;max-height:850px;display:grid;grid-template-columns:49% 51%;gap:18px;align-items:stretch}
+.hero,.visual{border:1px solid var(--line);border-radius:28px;background:linear-gradient(152deg,rgba(37,47,75,.88),rgba(16,24,44,.93));box-shadow:var(--shadow);min-width:0;min-height:0;position:relative;overflow:hidden}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(21px,4vh,38px) 20px;text-align:center}.hero:before{content:"";position:absolute;width:260px;height:260px;top:-145px;border-radius:50%;background:rgba(158,223,229,.085);filter:blur(50px);pointer-events:none}
+.eyebrow{font-size:clamp(12px,1.1vw,16px);font-weight:800;letter-spacing:.23em;color:var(--purple);text-transform:uppercase}.bigTitle{font-size:clamp(36px,4.7vw,66px);font-weight:880;line-height:1.02;letter-spacing:-.055em;margin:10px 0 6px;text-wrap:balance}.subtitle{color:var(--sub);font-size:clamp(14px,1.5vw,19px);line-height:1.35;margin:0;max-width:480px}
+.targetWrap{display:grid;gap:7px;justify-items:center}.sectionLabel{font-size:clamp(14px,1.5vw,19px);letter-spacing:.15em;color:#cbd5ef;font-weight:800;text-transform:uppercase}.targetNumber{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(70px,10vw,145px);font-weight:800;letter-spacing:-.09em;line-height:1.06;color:var(--cyan);text-shadow:0 0 54px rgba(132,241,241,.24);font-variant-numeric:tabular-nums;padding-right:.1em}.precision{font-size:17px;font-weight:700;color:#d9d9f6}.precision strong{color:var(--green)}
+.stopwatchReadout{width:100%;padding:14px 10px;border:1px solid rgba(190,211,255,.18);background:rgba(5,10,25,.37);border-radius:18px}.liveNumber{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(40px,5.7vw,76px);line-height:1.05;font-weight:700;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}.miniLabel{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin-top:7px}
+.bigBtn{min-height:68px;min-width:min(360px,95%);max-width:100%;border:none;border-radius:18px;padding:17px 25px;background:linear-gradient(125deg,#a7f1f0,#b9d3ff);color:#112039;font-size:clamp(19px,2.1vw,27px);font-weight:900;box-shadow:0 16px 45px rgba(137,231,231,.2);transition:filter .16s}.bigBtn:hover{filter:brightness(1.08)}.bigBtn.stop{background:linear-gradient(125deg,#ffb0a7,#f9d3a9);box-shadow:0 16px 48px rgba(255,153,144,.18)}.hint{font-size:13px;color:var(--sub)}
+.visual{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,rgba(55,77,125,.35),rgba(12,20,37,.96) 70%)}.circleDecoration{position:absolute;inset:8%;border:1px solid rgba(180,224,248,.055);border-radius:50%;pointer-events:none}.dial{width:min(90%,64vh);max-width:680px;max-height:95%;overflow:visible;filter:drop-shadow(0 0 23px rgba(151,232,255,.12))}.dialTrack{stroke:rgba(190,216,245,.13);stroke-width:6;fill:none}.dialZone{stroke:#aef1cb;stroke-width:20;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 11px rgba(173,244,206,.5));transform:rotate(-90deg);transform-origin:200px 200px}.dialInner{fill:#111a2f;stroke:rgba(200,222,253,.14);stroke-width:1.5}.dialTick{stroke:rgba(210,228,255,.28);stroke-width:2}.dialTick.major{stroke:#9caccd;stroke-width:4}.dialNumber{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;fill:#bccae7;text-anchor:middle;dominant-baseline:middle}.needle{stroke:#ffb7ae;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(255,149,145,.42))}.needleCenter{fill:#ffcfbb;stroke:#fca397;stroke-width:4}.targetFlag{fill:#b4f3df;filter:drop-shadow(0 0 7px rgba(173,244,203,.6))}
+.dialCaption{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;color:#bbd1e9;font-size:13px;font-weight:700;letter-spacing:.1em}.dotGreen{width:10px;height:10px;border-radius:50%;background:#9deabc;box-shadow:0 0 10px #8bf3bb}
+.stats{position:absolute;top:19px;left:18px;right:18px;display:flex;gap:10px;justify-content:space-between}.stat{border:1px solid rgba(211,230,255,.13);background:rgba(11,19,36,.6);border-radius:12px;padding:11px 15px;min-width:115px}.stat small{display:block;font-size:10px;letter-spacing:.12em;color:var(--sub);font-weight:800}.stat b{font-size:23px;font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.messagePanel{width:min(800px,96%);max-height:100%;padding:clamp(24px,5vh,55px);border:1px solid rgba(220,235,255,.23);border-radius:30px;background:radial-gradient(circle at 50% 0,rgba(96,137,178,.15),transparent 60%),linear-gradient(135deg,#23304f,#151d34);box-shadow:var(--shadow);text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(12px,2vh,20px);overflow:hidden}.resultIcon{height:62px;width:62px;border:1px solid rgba(234,224,250,.24);border-radius:18px;display:grid;place-items:center;font-size:35px}.resultIcon.good{color:var(--green);background:rgba(136,251,192,.09)}.resultIcon.bad{color:#ffc0b8;background:rgba(255,170,166,.1)}.messagePanel h1{font-size:clamp(42px,6vw,86px);line-height:1.06;margin:0;letter-spacing:-.055em;font-weight:900}.messagePanel .description{font-size:clamp(16px,1.7vw,23px);line-height:1.35;color:#d9e2f9;max-width:670px;margin:0}.resultGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:10px}.resultCell{background:rgba(7,15,31,.38);border:1px solid rgba(207,222,253,.17);padding:14px 9px;border-radius:14px}.resultCell small{display:block;color:#bdc9e3;font-size:12px;letter-spacing:.07em;font-weight:750;margin-bottom:7px}.resultCell strong{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(21px,3.5vw,37px);font-weight:800;white-space:nowrap}.studyAward{font-size:clamp(54px,9vw,108px);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;letter-spacing:-.06em;color:var(--cyan);line-height:1.1}.smallRule{font-size:14px;color:var(--sub);margin-top:0}.messagePanel .bigBtn{width:min(380px,100%)}
+#timerScreen{position:fixed;z-index:20;inset:0;background:radial-gradient(circle at 50% 48%,#253854 0%,#141e32 48%,#080c17 100%);display:flex;justify-content:center;align-items:center;flex-direction:column}.timerCircle{width:min(73vmin,650px);height:min(73vmin,650px);position:relative;display:grid;place-items:center}.timerCircle svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(119,212,235,.2))}.countTrack{stroke:rgba(192,212,243,.16);stroke-width:7;fill:none}.countArc{stroke:var(--cyan);stroke-width:8;fill:none;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;filter:drop-shadow(0 0 10px rgba(146,245,239,.53))}.timerDigits{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;font-size:clamp(55px,8.4vmin,122px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.065em}.timerTools{position:absolute;bottom:clamp(20px,4vh,46px);left:0;right:0;display:flex;justify-content:center;gap:11px;transition:opacity .35s}.timerTools.faded{opacity:0;pointer-events:none}.timerTools button{background:rgba(24,38,65,.85);color:#fff;border:1px solid rgba(215,237,255,.23);border-radius:13px;padding:12px 20px;font-size:16px;font-weight:700;min-height:50px}.timerTools button:hover{background:#344968}
+.timerSubtitle{position:absolute;top:36px;font-weight:750;font-size:14px;letter-spacing:.2em;color:#accddd;text-transform:uppercase;transition:opacity .3s}.timerSubtitle.faded{opacity:0}
+.toast{position:fixed;z-index:99;bottom:24px;left:50%;transform:translateX(-50%);background:#283b54;border:1px solid #86bad1;border-radius:12px;padding:12px 22px;font-size:15px;box-shadow:var(--shadow);text-align:center;max-width:90vw}
+@media(max-height:760px){header{height:62px;padding:9px 24px}.stage{inset:63px 18px 15px}.hero{padding:15px 14px}.bigTitle{font-size:clamp(34px,4vw,53px);margin:4px 0}.targetNumber{font-size:clamp(64px,8.8vw,108px)}.stopwatchReadout{padding:10px}.liveNumber{font-size:clamp(39px,5.2vw,65px)}.bigBtn{min-height:57px;padding:12px 18px}.stats{top:10px;left:12px;right:12px}.messagePanel{padding:18px 27px;gap:10px}.messagePanel h1{font-size:57px}.resultIcon{width:50px;height:50px;font-size:27px}.studyAward{font-size:74px}.resultCell{padding:11px 7px}}
+@media(max-width:880px){.brandText strong{font-size:17px}.brandText small{display:none}.tools{gap:5px}.tool{padding:9px 8px;font-size:12px}.stage{inset:62px 9px 10px}.mainLayout{grid-template-columns:1fr 1fr;gap:9px}.hero,.visual{border-radius:16px}.hero{padding:13px}.bigTitle{font-size:34px}.subtitle{font-size:13px}.targetNumber{font-size:55px}.liveNumber{font-size:37px}.bigBtn{font-size:17px;min-height:54px}.stats{flex-direction:column;right:auto}.stat{min-width:90px;padding:6px 10px}.stat b{font-size:17px}.stat small{font-size:9px}.dialCaption{font-size:10px}}
+@media(max-width:630px){body{overflow:auto}#app{min-height:690px;height:100dvh}.stage{inset:62px 9px 9px}.mainLayout{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.visual{min-height:0}.hero{min-height:0}.dial{width:auto;height:95%}.targetNumber{font-size:64px}.bigTitle{font-size:31px}.hero{gap:6px}.resultGrid{gap:4px}.resultCell strong{font-size:19px}.messagePanel h1{font-size:38px}.timerCircle{width:min(90vw,75vh);height:min(90vw,75vh)}.timerDigits{font-size:clamp(45px,8vmin,84px)}.tools{gap:3px}.tool{font-size:10px;padding:8px 6px}.logo{display:none}}
+@media(prefers-reduced-motion:reduce){.timerTools,.timerSubtitle{transition:none}}
+
+
+/* Responsive layer: preserves the original Mac desktop presentation. */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{height:100vh;height:100dvh}
+.messagePanel{min-width:0}
+#timerScreen{min-height:0;min-width:0;padding:calc(15px + var(--safe-top)) calc(10px + var(--safe-left)) calc(70px + var(--safe-bottom)) calc(10px + var(--safe-right))}
+.timerCircle{flex:0 0 auto;min-width:0;max-width:100%;width:min(73vmin,650px,calc(100dvh - 170px));height:auto;aspect-ratio:1}
+.timerTools{bottom:calc(12px + var(--safe-bottom));padding:0 calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left));flex-wrap:wrap}
+.timerDigits{font-size:clamp(24px,7.4vmin,112px);max-width:100%;letter-spacing:-.08em}
+.immersiveExit{display:none;position:fixed;top:calc(7px + var(--safe-top));right:calc(8px + var(--safe-right));z-index:48;background:rgba(22,34,58,.86);color:#e8f5ff;border:1px solid rgba(215,237,255,.38);border-radius:999px;padding:10px 13px;font-size:13px;font-weight:750;min-height:44px}
+#app.immersive .immersiveExit{display:block}#app.immersive #timerScreen:not(.hide) ~ .immersiveExit{display:none}
+#app.immersive header{display:none}
+#app.immersive .stage{inset:calc(10px + var(--safe-top)) 14px calc(13px + var(--safe-bottom))}
+#app.immersive #timerScreen{z-index:55}
+#app.immersive #timerScreen ~ .immersiveExit{z-index:60}
+#app.immersive .immersiveExit{z-index:60}
+/* Native fullscreen persists across all screens; compact layouts are independent of it. */
+@media (max-width:760px){
+ html,body{height:100%;overflow:hidden}
+ #app{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;min-height:0;-webkit-overflow-scrolling:touch}
+ header{height:auto;min-height:62px;padding:calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 9px calc(12px + var(--safe-left));gap:10px;flex-wrap:wrap;position:relative}
+ .brand{gap:8px}.brandText strong{font-size:clamp(17px,4.6vw,22px)}.brandText small{display:none}
+ .logo{width:38px;height:38px;display:grid;border-radius:11px}.logo svg{width:25px;height:25px}
+ .tools{gap:6px;flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap}
+ .tool{min-height:44px;padding:8px 10px;font-size:12px;border-radius:10px}
+ .stage{position:relative;inset:auto!important;width:100%;height:auto;min-height:0;max-height:none;display:flex;align-items:stretch;justify-content:center;padding:8px calc(10px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(10px + var(--safe-left))}
+ .mainLayout{height:auto;width:100%;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:10px}
+ .hero,.visual{border-radius:21px}
+ .hero{padding:20px 16px;gap:17px;min-height:380px;justify-content:space-between}
+ .bigTitle{font-size:clamp(30px,8.2vw,47px);margin:6px 0}
+ .eyebrow{font-size:11px;letter-spacing:.13em}
+ .subtitle{font-size:14px;line-height:1.35}
+ .targetWrap{gap:3px}.sectionLabel{font-size:13px}.targetNumber{font-size:clamp(70px,18vw,104px)}.precision{font-size:14px}
+ .stopwatchReadout{padding:10px 8px}.liveNumber{font-size:clamp(44px,13vw,65px)}.miniLabel{font-size:11px;margin-top:3px}
+ .bigBtn{min-height:57px;font-size:clamp(17px,4.5vw,21px);padding:12px 20px;max-width:100%}
+ .hint{font-size:11px}
+ .visual{height:clamp(250px,83vw,375px);min-height:250px}
+ .dial{height:min(80%,340px);width:min(80%,340px);max-height:none}
+ .circleDecoration{inset:15px}
+ .stats{top:8px;left:8px;right:8px;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:6px}
+ .stat{min-width:0;padding:7px 10px;border-radius:9px}.stat small{font-size:9px}.stat b{font-size:18px}
+ .dialCaption{bottom:10px;font-size:10px;letter-spacing:0;text-align:center;padding:0 5px;gap:5px}
+ .messagePanel{width:100%;max-height:none;min-height:0;gap:clamp(10px,2vh,19px);padding:clamp(16px,4.6vw,28px);border-radius:22px;margin:auto}
+ .resultIcon{width:48px;height:48px;flex:none;border-radius:14px;font-size:29px}
+ .messagePanel h1{font-size:clamp(34px,9.8vw,60px)}
+ .messagePanel .description{font-size:clamp(15px,4.1vw,19px)}
+ .resultGrid{gap:5px}
+ .resultCell{min-width:0;padding:9px 4px;border-radius:10px}
+ .resultCell small{font-size:9px;letter-spacing:0}
+ .resultCell strong{font-size:clamp(15px,4.6vw,27px);letter-spacing:-.04em}
+ .studyAward{font-size:clamp(47px,14vw,80px)}
+ .smallRule{font-size:12px}
+ .timerSubtitle{top:calc(20px + var(--safe-top));font-size:12px}
+ #timerScreen{padding:calc(36px + var(--safe-top)) calc(10px + var(--safe-right)) calc(82px + var(--safe-bottom)) calc(10px + var(--safe-left))}
+ .timerCircle{width:min(89vw,70dvh,520px);max-width:100%}
+ .timerDigits{font-size:clamp(30px,9vw,72px);letter-spacing:-.08em}
+ .timerTools{gap:7px}
+ .timerTools button{min-height:46px;padding:10px 12px;font-size:14px}
+ .timerTools.faded{opacity:1;pointer-events:auto}
+ .timerSubtitle.faded{opacity:1}
+ .toast{bottom:calc(16px + var(--safe-bottom));font-size:13px}
+ #app.immersive .stage{inset:auto!important;padding-top:calc(18px + var(--safe-top))}
+ #app.immersive .hero{padding-top:28px}
+}
+@media (max-width:410px){
+ header{justify-content:space-between}
+ .brand{width:100%;justify-content:center}
+ .tools{width:100%;justify-content:center}
+ .tool{flex:1 1 auto;font-size:11px;padding:8px 6px}
+ .hero{min-height:385px}
+ .resultCell strong{font-size:clamp(14px,4.4vw,21px)}
+}
+@media (max-width:350px){
+ .hero{padding:15px 11px;gap:13px;min-height:368px}
+ .bigTitle{font-size:30px}.targetNumber{font-size:69px}
+ .resultCell strong{font-size:13.5px}
+ .visual{height:255px}.dial{width:79%;height:79%}
+ .messagePanel{padding:14px}.messagePanel h1{font-size:31px}
+ .resultGrid{gap:4px}.resultCell{padding:7px 2px}
+ .timerTools button{font-size:12px;padding:10px 7px}
+}
+/* In landscape on small phones show the playable two-column layout with scrolling if needed. */
+@media (max-width:950px) and (max-height:520px) and (orientation:landscape){
+ #app{overflow:auto;min-height:0}
+ header{height:auto;min-height:54px;padding:4px 12px;gap:8px}
+ .brand{width:auto}.brandText strong{font-size:17px}.logo{width:34px;height:34px}
+ .tools{width:auto;justify-content:flex-end}.tool{min-height:38px;padding:6px 9px}
+ .stage{position:relative;inset:auto!important;padding:5px 10px calc(10px + var(--safe-bottom));height:auto}
+ .mainLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:8px}
+ .hero{min-height:350px;padding:9px 12px;gap:7px}
+ .bigTitle{font-size:28px;margin:1px 0}.subtitle{font-size:12px}
+ .targetNumber{font-size:62px}.precision{font-size:12px}
+ .stopwatchReadout{padding:6px}.liveNumber{font-size:42px}
+ .bigBtn{min-height:45px;font-size:16px;padding:8px 12px}
+ .visual{height:350px;min-height:0}
+ .dial{width:min(90%,315px);height:min(90%,315px)}
+ .stats{top:5px}.dialCaption{bottom:7px}
+ .messagePanel{max-width:760px;padding:14px;gap:8px}
+ .messagePanel h1{font-size:34px}
+ .resultIcon{width:38px;height:38px;font-size:24px}
+ .messagePanel .description{font-size:13px}.studyAward{font-size:42px}
+ .resultCell{padding:6px 7px}.resultCell strong{font-size:20px}
+ #timerScreen{padding:calc(6px + var(--safe-top)) calc(10px + var(--safe-right)) calc(52px + var(--safe-bottom)) calc(10px + var(--safe-left))}
+ .timerCircle{width:min(68dvh,55vw,420px)}
+ .timerDigits{font-size:clamp(30px,6vw,68px)}
+ .timerSubtitle{top:6px}
+ .timerTools{bottom:calc(5px + var(--safe-bottom))}.timerTools button{min-height:39px;padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"><svg fill="none" viewBox="0 0 32 32"><circle cx="16" cy="18" r="10" stroke="#b9f3f0" stroke-width="2"/><path d="M16 18l6-5M16 18l-3 6M12 3h8M16 3v4" stroke="#b9f3f0" stroke-width="2.2" stroke-linecap="round"/></svg></span><div class="brandText"><strong>Поймай секунду</strong><small>Учебный челлендж на точность</small></div></div>
+    <div class="tools"><button class="tool" id="soundBtn">♫ Проверить звук</button><button class="tool" id="fullBtn">⛶ Экран</button><button class="tool warning" id="resetBtn">↻ Новая игра</button></div>
+  </header>
+  <section class="stage" id="readyScreen">
+    <div class="mainLayout">
+      <div class="hero">
+        <div><div class="eyebrow" id="heroEyebrow">Испытание на точность</div><h1 class="bigTitle">Останови<br>секундомер!</h1><p class="subtitle">Останови секундомер с отклонением меньше 0,10 секунды.</p></div>
+        <div class="targetWrap"><div class="sectionLabel">Твоя цель</div><div class="targetNumber" id="targetNumber">07.00</div><div class="precision">Для победы: <strong>отклонение &lt; 0,10 сек</strong></div></div>
+        <div class="stopwatchReadout"><div class="liveNumber" id="liveClock">00.00</div><div class="miniLabel">ТЕКУЩЕЕ ВРЕМЯ · СЕКУНДЫ</div></div>
+        <div style="width:100%;display:grid;justify-items:center;gap:8px"><button class="bigBtn" id="actionBtn">НАЧАТЬ ПОПЫТКУ</button><div class="hint">Пробел — начать / остановить</div></div>
+      </div>
+      <div class="visual">
+        <div class="circleDecoration"></div>
+        <div class="stats"><div class="stat"><small>ПОПЫТКИ</small><b id="attemptCount">00</b></div><div class="stat"><small>ПРОУЧИЛАСЬ</small><b id="totalStudied">00:00</b></div></div>
+        <svg id="dialSvg" class="dial" viewBox="0 0 400 400" role="img" aria-label="Циферблат секундомера">
+          <circle class="dialInner" cx="200" cy="200" r="181"/>
+          <circle class="dialTrack" cx="200" cy="200" r="162"/>
+          <circle class="dialZone" id="successArc" cx="200" cy="200" r="162"/>
+          <g id="tickMarks"></g>
+          <line id="needle" class="needle" x1="200" y1="200" x2="200" y2="54"/>
+          <circle id="needleTip" fill="#ffcfc2" cx="200" cy="54" r="6"/>
+          <circle class="needleCenter" cx="200" cy="200" r="9"/>
+        </svg>
+        <div class="dialCaption"><i class="dotGreen"></i> ЗЕЛЁНАЯ ДУГА — ОТКЛОНЕНИЕ &lt; 0,10 СЕК</div>
+      </div>
+    </div>
+  </section>
+  <section class="stage hide" id="resultScreen">
+    <div class="messagePanel">
+      <div class="resultIcon" id="resultIcon">✕</div>
+      <div class="eyebrow" id="resultOverline">ИТОГ ПОПЫТКИ</div>
+      <h1 id="resultTitle">НЕ ПОПАЛА!</h1>
+      <div class="resultGrid"><div class="resultCell"><small>ЦЕЛЬ</small><strong id="resultGoal">07.00</strong></div><div class="resultCell"><small>ТВОЁ ВРЕМЯ</small><strong id="resultActual">07.93</strong></div><div class="resultCell"><small>ОТКЛОНЕНИЕ</small><strong id="resultDifference">+0.93</strong></div></div>
+      <p class="description" id="resultDescription">Придётся немного поучиться и попробовать снова.</p>
+      <div id="studyAwardBox"><div class="eyebrow">Выпало время учёбы</div><div class="studyAward" id="studyAward">30 мин</div></div>
+      <button class="bigBtn" id="resultActionBtn">НАЧАТЬ УЧЁБУ</button>
+      <div class="smallRule" id="resultFoot">Следующая попытка — после завершения таймера.</div>
+    </div>
+  </section>
+  <section class="stage hide" id="doneScreen">
+    <div class="messagePanel">
+      <div class="resultIcon good">✓</div><div class="eyebrow">Учебный интервал завершён</div>
+      <h1>ВРЕМЯ ВЫШЛО!</h1>
+      <p class="description">Отлично! Теперь можно испытать свою точность ещё раз.</p>
+      <div class="studyAward" id="doneStudyTime">30 мин</div>
+      <div class="resultGrid" style="grid-template-columns:repeat(2,1fr)"><div class="resultCell"><small>УЖЕ ПРОУЧИЛАСЬ</small><strong id="doneTotal">00:30</strong></div><div class="resultCell"><small>ПОПЫТОК</small><strong id="doneAttempts">1</strong></div></div>
+      <button class="bigBtn" id="nextAttemptBtn">НОВАЯ ПОПЫТКА</button>
+    </div>
+  </section>
+  <section id="timerScreen" class="hide" aria-label="Таймер учебного интервала">
+    <div class="timerSubtitle" id="timerSubtitle">ВРЕМЯ УЧЁБЫ</div>
+    <div class="timerCircle">
+      <svg viewBox="0 0 260 260" aria-hidden="true"><circle class="countTrack" cx="130" cy="130" r="110"/><circle id="countArc" class="countArc" cx="130" cy="130" r="110" /></svg>
+      <div class="timerDigits" id="timerDigits">00:30:00</div>
+    </div>
+    <div class="timerTools" id="timerTools"><button id="pauseBtn">⏸ Пауза</button><button id="timerFullBtn">⛶ Экран</button><button id="timerNewBtn">↻ Новая игра</button></div>
+  </section>
+  <button class="immersiveExit" id="immersiveExit" aria-label="Выйти из режима просмотра">⤢ Выйти</button>
+  <div id="toast" class="toast hide" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+'use strict';
+const KEY='catch_the_second_v1';const $=id=>document.getElementById(id);
+const C=2*Math.PI*162, TIMER_C=2*Math.PI*110, WIN_TOLERANCE_SECONDS=0.10;const fmt2=n=>String(n).padStart(2,'0');
+function fmtHM(m){return `${fmt2(Math.floor(m/60))}:${fmt2(m%60)}`}
+function fmtMS(s){const cs=Math.round(s*100);return `${fmt2(Math.floor(cs/100))}.${fmt2(cs%100)}`}
+function fmtHMS(ms){let s=Math.max(0,Math.ceil(ms/1000));return `${fmt2(Math.floor(s/3600))}:${fmt2(Math.floor(s%3600/60))}:${fmt2(s%60)}`}
+function pickTarget(exclude){const opts=Array.from({length:11},(_,i)=>i+5).filter(n=>n!==exclude);return opts[Math.floor(Math.random()*opts.length)]}
+function pickMinutes(){return 20+Math.floor(Math.random()*9)*5} // 20,25,...,60
+function blank(){return {v:1,phase:'ready',target:pickTarget(null),attempts:0,studiedMin:0,completedBlocks:0,lastSeconds:null,lastError:null,awardedMin:0,timerRemainingMs:0,timerTotalMs:0,timerDeadline:0,timerRunning:false}}
+let state=blank(),stopStart=0,animation=0,studyAnimation=0,audio=null,alarmNodes=[],wakeLock=null,toastTimeout=null,autoHideId=null,seenPointer=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s?.v===1&&['ready','running','result','studying','done','win'].includes(s.phase)&&s.target>=5&&s.target<=15&&Number.isFinite(s.studiedMin)){state=s;if(s.phase==='win' && !(Math.round(Math.abs(s.lastError)*1000)<WIN_TOLERANCE_SECONDS*1000)){state.phase='result';state.awardedMin=pickMinutes();save()}if(s.phase==='running')state.phase='ready';if(s.phase==='studying'&&s.timerRunning&&Date.now()>=s.timerDeadline){finishStudy(false)}return true}}catch(e){}return false}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.add('hide'),2500)}
+function unlockAudio(){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(e){toast('Звук в этом браузере недоступен')}}
+function note(freq,time,len,vol=.21){if(!audio)return;const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,time);osc.connect(gain);gain.connect(audio.destination);gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(vol,time+.045);gain.gain.exponentialRampToValueAtTime(.0001,time+len);osc.start(time);osc.stop(time+len+.03);alarmNodes.push(osc);osc.addEventListener('ended',()=>{alarmNodes=alarmNodes.filter(x=>x!==osc)})}
+function alarm(){unlockAudio();if(!audio)return;const t=audio.currentTime+.06;for(let g=0;g<4;g++){const base=t+g*1.8;[[784,0,.5],[988,.4,.5],[1175,.8,.62]].forEach(([hz,delay,len])=>note(hz,base+delay,len,.22))}}
+function shortChime(){unlockAudio();if(!audio)return;const t=audio.currentTime+.05;note(698,t,.22,.09);note(880,t+.18,.34,.10)}
+function stopAlarm(){alarmNodes.forEach(node=>{try{node.stop()}catch(e){}});alarmNodes=[]}
+function show(id){['readyScreen','resultScreen','doneScreen','timerScreen'].forEach(s=>$(s).classList.toggle('hide',s!==id));$('timerScreen').classList.toggle('controlsWake',id==='timerScreen');}
+function render(){cancelAnimationFrame(animation);cancelAnimationFrame(studyAnimation);
+$('attemptCount').textContent=fmt2(state.attempts);$('totalStudied').textContent=fmtHM(state.studiedMin);$('targetNumber').textContent=fmt2(state.target)+'.00';
+$('heroEyebrow').textContent=`ПОПЫТКА №${state.attempts+1}`;
+setSuccessArc();setNeedle(0);
+if(state.phase==='running'||state.phase==='ready'){show('readyScreen');$('actionBtn').textContent=state.phase==='running'?'СТОП!':'НАЧАТЬ ПОПЫТКУ';$('actionBtn').classList.toggle('stop',state.phase==='running');if(state.phase==='running')loopStopwatch();else $('liveClock').textContent='00.00'}
+else if(state.phase==='result'||state.phase==='win'){show('resultScreen');renderResult()}
+else if(state.phase==='studying'){show('timerScreen');$('pauseBtn').textContent=state.timerRunning?'⏸ Пауза':'▶ Продолжить';drawStudy();autoHideControls();}
+else if(state.phase==='done'){show('doneScreen');$('doneStudyTime').textContent=state.awardedMin+' мин';$('doneTotal').textContent=fmtHM(state.studiedMin);$('doneAttempts').textContent=String(state.attempts)}
+}
+function makeDial(){const ticks=$('tickMarks'),ns='http://www.w3.org/2000/svg';for(let i=0;i<60;i++){const a=i*Math.PI/30;let maj=i%20===0;const line=document.createElementNS(ns,'line');const r1=maj?143:150,r2=maj?155:157;line.setAttribute('x1',200+Math.sin(a)*r1);line.setAttribute('y1',200-Math.cos(a)*r1);line.setAttribute('x2',200+Math.sin(a)*r2);line.setAttribute('y2',200-Math.cos(a)*r2);line.setAttribute('class','dialTick'+(maj?' major':''));ticks.appendChild(line)}for(const n of [0,5,10]){const text=document.createElementNS(ns,'text'),a=n/15*Math.PI*2;text.setAttribute('x',200+Math.sin(a)*118);text.setAttribute('y',200-Math.cos(a)*118);text.setAttribute('class','dialNumber');text.textContent=String(n);ticks.appendChild(text)}}
+function setSuccessArc(){const circle=$('successArc');circle.style.strokeDasharray=`${C*(WIN_TOLERANCE_SECONDS*2/15)} ${C}`;circle.style.strokeDashoffset=String(-C*((state.target-WIN_TOLERANCE_SECONDS)/15))}
+function setNeedle(s){let a=(s%15)/15*2*Math.PI,x=200+Math.sin(a)*144,y=200-Math.cos(a)*144;$('needle').setAttribute('x2',x);$('needle').setAttribute('y2',y);$('needleTip').setAttribute('cx',x);$('needleTip').setAttribute('cy',y)}
+function loopStopwatch(){if(state.phase!=='running')return;const now=(performance.now()-stopStart)/1000;$('liveClock').textContent=fmtMS(now);setNeedle(now);animation=requestAnimationFrame(loopStopwatch)}
+function startStopwatch(){if(state.phase!=='ready')return;stopAlarm();unlockAudio();state.phase='running';stopStart=performance.now();save();render()}
+function endStopwatch(){if(state.phase!=='running')return;const elapsed=(performance.now()-stopStart)/1000;state.attempts++;state.lastSeconds=elapsed;state.lastError=elapsed-state.target;cancelAnimationFrame(animation);const won=Math.round(Math.abs(state.lastError)*1000)<WIN_TOLERANCE_SECONDS*1000;if(won){state.phase='win';state.awardedMin=0;shortChime()}else{state.awardedMin=pickMinutes();state.phase='result'}save();render()}
+function renderResult(){const won=state.phase==='win',diff=state.lastError;$('resultIcon').textContent=won?'✓':'✕';$('resultIcon').className='resultIcon '+(won?'good':'bad');$('resultTitle').textContent=won?'ПОПАЛА!':'ПРОМАХ!';$('resultOverline').textContent=won?'ТОЧНО В ЦЕЛЬ':'ПОПРОБУЙ ЕЩЁ';$('resultGoal').textContent=fmt2(state.target)+'.00';$('resultActual').textContent=fmtMS(state.lastSeconds);$('resultDifference').textContent=(diff>=0?'+':'−')+Math.abs(diff).toFixed(3);$('resultDescription').textContent=won?'Отлично! Отклонение меньше 0,10 секунды — учебный челлендж завершён.':diff<0?'Чуть рано! Теперь учебный интервал — и ещё одна попытка.':'Чуть поздно! Теперь учебный интервал — и ещё одна попытка.';$('studyAwardBox').classList.toggle('hide',won);$('resultFoot').textContent=won?`Попыток: ${state.attempts} · Время учёбы: ${fmtHM(state.studiedMin)}`:'Новая цель появится после учебного таймера.';$('studyAward').textContent=state.awardedMin+' мин';$('resultActionBtn').textContent=won?'СЫГРАТЬ ЕЩЁ РАЗ':'НАЧАТЬ УЧЁБУ'}
+function timerLeft(){return state.timerRunning?Math.max(0,state.timerDeadline-Date.now()):Math.max(0,state.timerRemainingMs)}
+function startStudy(){if(state.phase!=='result')return;unlockAudio();state.timerTotalMs=state.awardedMin*60000;state.timerRemainingMs=state.timerTotalMs;state.timerRunning=true;state.timerDeadline=Date.now()+state.timerRemainingMs;state.phase='studying';save();wake();render()}
+function drawStudy(){if(state.phase!=='studying')return;const left=timerLeft();$('timerDigits').textContent=fmtHMS(left);$('countArc').style.strokeDasharray=String(TIMER_C);$('countArc').style.strokeDashoffset=String(TIMER_C*(1-left/Math.max(1,state.timerTotalMs)));if(state.timerRunning&&left<=0){finishStudy(true);return}studyAnimation=requestAnimationFrame(drawStudy)}
+function finishStudy(sound){if(state.phase!=='studying')return;state.phase='done';state.timerRemainingMs=0;state.timerRunning=false;state.timerDeadline=0;state.studiedMin+=state.awardedMin;state.completedBlocks++;releaseWake();save();if(sound)alarm();render()}
+function pauseResume(){if(state.phase!=='studying')return;unlockAudio();if(state.timerRunning){state.timerRemainingMs=timerLeft();state.timerRunning=false;state.timerDeadline=0;releaseWake()}else{state.timerRunning=true;state.timerDeadline=Date.now()+state.timerRemainingMs;wake()}save();$('pauseBtn').textContent=state.timerRunning?'⏸ Пауза':'▶ Продолжить';autoHideControls()}
+function nextAttempt(){if(state.phase!=='done')return;stopAlarm();state.target=pickTarget(state.target);state.awardedMin=0;state.lastSeconds=null;state.lastError=null;state.timerTotalMs=0;state.timerRemainingMs=0;state.phase='ready';save();render()}
+function newGame(){if(state.phase!=='ready'||state.attempts>0){if(!confirm('Начать новую игру? Текущий прогресс будет сброшен.'))return}stopAlarm();releaseWake();state=blank();save();render()}
+async function wake(){try{if('wakeLock'in navigator&&!document.hidden&&state.phase==='studying'&&state.timerRunning)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
+function releaseWake(){try{wakeLock?.release()}catch(e){}wakeLock=null}
+function fullscreen(){
+ if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>toast('Не удалось выйти из полного экрана'));return;}
+ if($('app').classList.contains('immersive')){$('app').classList.remove('immersive');return;}
+ const enter=document.documentElement.requestFullscreen;
+ if(typeof enter==='function'){
+   try{const result=enter.call(document.documentElement);if(result?.catch)result.catch(()=>fallbackView());}catch(e){fallbackView();}
+ }else fallbackView();
+}
+function fallbackView(){
+ $('app').classList.add('immersive');
+ toast('Режим просмотра включён · браузер может оставлять адресную строку');
+}
+
+function controlsVisible(){if(state.phase!=='studying')return;$('timerTools').classList.remove('faded');$('timerSubtitle').classList.remove('faded');clearTimeout(autoHideId);autoHideId=setTimeout(()=>{if(state.phase==='studying'&&state.timerRunning){$('timerTools').classList.add('faded');$('timerSubtitle').classList.add('faded')}},3400)}
+function autoHideControls(){controlsVisible()}
+$('actionBtn').onclick=()=>{if(state.phase==='ready')startStopwatch();else endStopwatch()};$('resultActionBtn').onclick=()=>{if(state.phase==='win')newGame();else startStudy()};$('nextAttemptBtn').onclick=nextAttempt;$('resetBtn').onclick=newGame;$('timerNewBtn').onclick=newGame;$('soundBtn').onclick=()=>{stopAlarm();alarm();toast('Проверочный сигнал проигрывается')};$('fullBtn').onclick=fullscreen;$('timerFullBtn').onclick=fullscreen;$('pauseBtn').onclick=pauseResume;
+$('immersiveExit').onclick=fullscreen;
+$('timerScreen').addEventListener('pointermove',controlsVisible);$('timerScreen').addEventListener('pointerdown',controlsVisible);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('input, textarea, select, [contenteditable="true"]')){if(state.phase==='ready'||state.phase==='running'||state.phase==='studying'){e.preventDefault();if(state.phase==='ready')startStopwatch();else if(state.phase==='running')endStopwatch();else pauseResume()}}if(e.key.toLowerCase()==='f'&&!e.repeat){e.preventDefault();fullscreen()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseWake();else{if(state.phase==='studying'&&state.timerRunning){wake();if(timerLeft()===0)finishStudy(true)}}});
+makeDial();restore();render();
+})();
+</script>
+</body>
+</html>
